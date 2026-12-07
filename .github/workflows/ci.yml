@@ -15,14 +15,14 @@ on:
 jobs:
   ci-optimization:
     name: CI optimization
-    uses: dargmuesli/github-actions/.github/workflows/ci-optimization.yml@c920df0241a07d2cbfa1c1b5b1f0bc51c88c7864 # 5.11.1
+    uses: dargmuesli/github-actions/.github/workflows/ci-optimization.yml@ad91fbdcc95c7cdcb07ff3e397b435fdae98ddd2 # 5.11.3
     permissions:
       pull-requests: read
   build:
     needs: ci-optimization
     if: needs.ci-optimization.outputs.continue == 'true'
     name: Build
-    uses: dargmuesli/github-actions/.github/workflows/docker.yml@c920df0241a07d2cbfa1c1b5b1f0bc51c88c7864 # 5.11.1
+    uses: dargmuesli/github-actions/.github/workflows/docker.yml@ad91fbdcc95c7cdcb07ff3e397b435fdae98ddd2 # 5.11.3
     permissions:
       attestations: write
       id-token: write
@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.15"
 
