@@ -15,14 +15,14 @@ on:
 jobs:
   ci-optimization:
     name: CI optimization
-    uses: dargmuesli/github-actions/.github/workflows/ci-optimization.yml@03564fa089f5e088bdc242f4151f80fabccfd3d4 # 5.12.0
+    uses: dargmuesli/github-actions/.github/workflows/ci-optimization.yml@d0c281129a3773ad560687f17cf00200a2d2c00a # 5.12.1
     permissions:
       pull-requests: read
   build:
     needs: ci-optimization
     if: needs.ci-optimization.outputs.continue == 'true'
     name: Build
-    uses: dargmuesli/github-actions/.github/workflows/docker.yml@03564fa089f5e088bdc242f4151f80fabccfd3d4 # 5.12.0
+    uses: dargmuesli/github-actions/.github/workflows/docker.yml@d0c281129a3773ad560687f17cf00200a2d2c00a # 5.12.1
     permissions:
       attestations: write
       id-token: write
